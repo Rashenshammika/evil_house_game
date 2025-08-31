@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title> Evil Girl — House Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap" role="application" aria-label="Find the Evil Girl Game">
+    <header>
+      <div>
+        <h1> Evil House Game</h1>
+        <div class="subtitle">10 houses. 1 hides the evil girl. Open 9 safe houses to win. Open the evil house = lose.</div>
+      </div>
+
+      <div class="controls">
+        <button id="restartBtn" class="btn">Restart</button>
+        <button id="hintBtn" class="btn ghost" title="Reveal one safe house (costs 1 auto-open)">Reveal one safe</button>
+      </div>
+    </header>
+
+    <div class="status">
+      <div>Safe opened: <strong id="safeCount">0</strong> / 9</div>
+      <div>Houses left: <strong id="leftCount">10</strong></div>
+      <div id="message" style="margin-left:auto;color:var(--muted)">Good luck!</div>
+    </div>
+
+    <div class="grid" id="grid" aria-live="polite"></div>
+
+    <div class="result" id="resultBox" role="status" aria-atomic="true">
+      <div>
+        <div id="resultEmoji" class="emoji">🎉</div>
+        <div id="resultText" class="big">You win!</div>
+        <div id="resultSub" style="color:var(--muted); font-size:13px; margin-top:6px"></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="playAgain" class="btn">Play Again</button>
+        <button id="revealAll" class="btn ghost">Reveal All</button>
+      </div>
+    </div>
+
+    <footer>
+      Tip: Try to avoid guessing too early — but remember, there are only 10 houses!
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
